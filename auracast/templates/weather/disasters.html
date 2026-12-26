@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static i18n weather_icons %}
+
+{% block title %}{% trans "Natural Disaster News" %} — AuraCast{% endblock %}
+
+{% block content %}
+<section class="basic-page-header">
+  <div class="container">
+    <span class="hero-eyebrow" style="margin-bottom:0.8rem;">{% icon "alert-triangle" 14 %} {% trans "Global Monitoring" %}</span>
+    <h1>{% trans "Natural Disaster News" %}</h1>
+    <p>
+      {% trans "Live alerts covering floods, storms, earthquakes, droughts, and wildfires from GDACS. Hover over any photo card to reveal the full bulletin summary." %}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <a href="?type=all" class="btn {% if event_filter == 'all' %}btn-primary{% else %}btn-outline{% endif %}" style="padding:0.45rem 0.95rem; font-size:0.86rem;">{% trans "All Events" %}</a>
+        <a href="?type=flood" class="btn {% if event_filter == 'flood' %}btn-primary{% else %}btn-outline{% endif %}" style="padding:0.45rem 0.95rem; font-size:0.86rem;">{% trans "Floods" %}</a>
+        <a href="?type=storm" class="btn {% if event_filter == 'storm' %}btn-primary{% else %}btn-outline{% endif %}" style="padding:0.45rem 0.95rem; font-size:0.86rem;">{% trans "Storms" %}</a>
+        <a href="?type=earthquake" class="btn {% if event_filter == 'earthquake' %}btn-primary{% else %}btn-outline{% endif %}" style="padding:0.45rem 0.95rem; font-size:0.86rem;">{% trans "Earthquakes" %}</a>
+        <a href="?type=wildfire" class="btn {% if event_filter == 'wildfire' %}btn-primary{% else %}btn-outline{% endif %}" style="padding:0.45rem 0.95rem; font-size:0.86rem;">{% trans "Wildfires" %}</a>
+        <a href="?type=drought" class="btn {% if event_filter == 'drought' %}btn-primary{% else %}btn-outline{% endif %}" style="padding:0.45rem 0.95rem; font-size:0.86rem;">{% trans "Droughts" %}</a>
+      </div>
+      <form method="get" style="display:flex; gap:0.5rem;">
+        <input type="hidden" name="type" value="{{ event_filter }}">
+        <input type="text" name="country" value="{{ country_filter }}" class="form-control" placeholder="{% trans 'Filter by country...' %}" style="width:210px; padding:0.48rem 0.85rem;">
+        <button type="submit" class="btn btn-primary" style="padding:0.48rem 1rem;">{% trans "Apply" %}</button>
+      </form>
+    </div>
+
+    {% if warning %}
+      <div class="alert-banner alert-info">
+        {% icon "alert-triangle" 18 %} <span>{{ warning }}</span>
+      </div>
+    {% endif %}
+
+    {% if disasters %}
+      <div class="disaster-grid">
+        {% for item in disasters %}
+          {% include "includes/disaster_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align:center; padding:3rem;">
+        <h3>{% trans "No matching disaster alerts" %}</h3>
+        <p class="section-subtitle">{% trans "Try clearing your country or event filter to see all monitored bulletins." %}</p>
+        <a href="{% url 'weather:disasters' %}" class="btn btn-primary" style="margin-top:1rem;">{% trans "Reset Filters" %}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "Home"
+msgstr "होम"
+
+msgid "Countries"
+msgstr "देश"
+
+msgid "Disasters"
+msgstr "आपदाएँ"
+
+msgid "Watchlist"
+msgstr "वॉचलिस्ट"
+
+msgid "About"
+msgstr "परिचय"
+
+msgid "Log in"
+msgstr "लॉग इन"
+
+msgid "Sign up"
+msgstr "साइन अप"
+
+msgid "Log out"
+msgstr "लॉग आउट"
+
+msgid "WEATHER"
+msgstr "मौसम"
+
+msgid "Enter a city"
+msgstr "शहर का नाम दर्ज करें"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Appearance"
+msgstr "रूप-रंग"
+
+msgid "Light"
+msgstr "लाइट"
+
+msgid "Dark"
+msgstr "डार्क"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Save Preferences"
+msgstr "प्राथमिकताएँ सहेजें"
+
+msgid "Continue with Google"
+msgstr "Google के साथ जारी रखें"
+
+msgid "Natural Disaster News"
+msgstr "प्राकृतिक आपदा समाचार"
+
+msgid "Weather News"
+msgstr "मौसम समाचार"

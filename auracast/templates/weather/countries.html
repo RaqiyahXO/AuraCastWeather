@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static i18n weather_icons %}
+
+{% block title %}{% trans "Countries" %} — AuraCast{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-compact">
+  <div class="hero-slides" aria-hidden="true">
+    {% for img in banner_images %}
+      <div class="hero-slide {% if forloop.first %}active{% endif %}" style="background-image:url('{{ img }}');"></div>
+    {% endfor %}
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+    <span class="hero-eyebrow">{% icon "globe" 14 %} {% trans "Global Directory" %}</span>
+    <h1 class="hero-title">{% trans "Explore Countries" %}</h1>
+    <p class="hero-subtitle">
+      {% trans "Select any country to browse its cities, live weather headlines, and active natural disaster advisories." %}
+    </p>
+    <form method="get" action="{% url 'weather:countries' %}" class="hero-search-form" role="search">
+      <span class="hero-search-icon">{% icon "search" 20 %}</span>
+      <input type="text" name="q" value="{{ query }}" class="hero-search-input" placeholder="{% trans 'Search countries by name, capital, or ISO code...' %}">
+      <button type="submit" class="hero-search-btn">{% trans "Filter" %}</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{{ total_count }} {% trans "Countries" %}</h2>
+        {% if query %}<p class="section-subtitle">{% trans "Filtered by:" %} "{{ query }}"</p>{% endif %}
+      </div>
+      {% if query %}
+        <a href="{% url 'weather:countries' %}" class="btn btn-outline">{% trans "Clear Filter" %}</a>
+      {% endif %}
+    </div>
+
+    {% if countries %}
+      <div class="directory-grid">
+        {% for country in countries %}
+          <a href="{% url 'weather:country_detail' iso_code=country.iso %}" class="directory-tile">
+            <div>
+              <strong style="display:block;">{{ country.name }}</strong>
+              <span style="font-size:0.8rem; color:var(--text-muted);">{{ country.capital|default:country.iso }}</span>
+            </div>
+            <span class="badge badge-ocean">{{ country.iso }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align:center; padding:2.5rem;">
+        <p class="section-subtitle">{% trans "No countries matched your search. Try a different name or ISO code." %}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

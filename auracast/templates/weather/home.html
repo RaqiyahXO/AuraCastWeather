@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% load static i18n weather_icons %}
+
+{% block title %}AuraCast — {% trans "Live Weather & Daily Activity Planner" %}{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div class="hero-slides" aria-hidden="true">
+    {% for img in banner_images %}
+      <div class="hero-slide {% if forloop.first %}active{% endif %}" style="background-image:url('{{ img }}');"></div>
+    {% endfor %}
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">{% icon "globe" 14 %} {% trans "Global Weather Intelligence" %}</span>
+        <h1 class="hero-title">{% trans "WEATHER" %}</h1>
+        <p class="hero-subtitle">
+          {% trans "Live forecasts, daily activity scores, outfit guidance, and global severe-weather monitoring — built for clarity across every device." %}
+        </p>
+
+        <form method="get" action="{% url 'weather:search_city' %}" class="hero-search-form" role="search">
+          <span class="hero-search-icon">{% icon "search" 20 %}</span>
+          <input type="text" name="q" value="{{ search_query }}" class="hero-search-input" placeholder="{% trans 'Enter a city' %}" aria-label="{% trans 'Enter a city' %}" required>
+          <button type="submit" class="hero-search-btn">{% trans "Search" %}</button>
+        </form>
+
+        {% if search_error %}
+          <div class="alert-banner alert-error" style="max-width:680px; margin-top:1rem;">
+            {% icon "alert-triangle" 18 %} <span>{{ search_error }}</span>
+          </div>
+        {% endif %}
+
+        {% if not user.is_authenticated %}
+          <div class="hero-cta-row">
+            <a href="{% url 'weather:login' %}" class="btn btn-ghost-light">{% trans "Log in" %}</a>
+            <a href="{% url 'weather:signup' %}" class="btn btn-coral">{% trans "Sign up" %}</a>
+            <a href="{% if google_oauth_configured %}/accounts/google/login/{% else %}{% url 'weather:google_login_notice' %}{% endif %}" class="btn btn-google">
+              <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+              </svg>
+              {% trans "Continue with Google" %}
+            </a>
+          </div>
+        {% else %}
+          <div class="hero-cta-row">
+            <a href="{% url 'weather:watchlist' %}" class="btn btn-coral">{% icon "bookmark" 16 %} {% trans "Open My Watchlist" %}</a>
+            <a href="{% url 'weather:countries' %}" class="btn btn-ghost-light">{% icon "globe" 16 %} {% trans "Explore Countries" %}</a>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if forecast %}
+        <div class="hero-weather-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem;">
+            <div>
+              <div style="font-size:0.84rem; opacity:0.8; display:flex; align-items:center; gap:0.35rem;">
+                {% icon "map-pin" 14 %} {{ forecast.city_name }}{% if forecast.country_name %}, {{ forecast.country_name }}{% endif %}
+              </div>
+              <div style="font-size:1.05rem; font-weight:600; margin-top:0.2rem;">{{ forecast.condition }}</div>
+            </div>
+            {% icon forecast.icon 42 %}
+          </div>
+          <div class="hero-temp">{{ forecast.temp_int }}°C</div>
+          <div style="font-size:0.9rem; opacity:0.84; margin-top:0.35rem;">
+            {% trans "Feels like" %} {{ forecast.feels_like }}°C &middot; UV {{ forecast.uv_index }}
+          </div>
+          <div class="hero-stats-row">
+            <div><div style="opacity:0.72;">{% trans "Humidity" %}</div><strong>{{ forecast.humidity }}%</strong></div>
+            <div><div style="opacity:0.72;">{% trans "Wind" %}</div><strong>{{ forecast.wind_speed }} km/h</strong></div>
+            <div><div style="opacity:0.72;">{% trans "Pressure" %}</div><strong>{{ forecast.pressure }} hPa</strong></div>
+          </div>
+          <div style="margin-top:1.15rem;">
+            <a href="{% url 'weather:city_detail' lat=forecast.latitude|floatformat:4 lon=forecast.longitude|floatformat:4 city_name=forecast.city_name %}?country={{ forecast.country_name }}&code={{ selected_country_code }}" class="btn btn-primary" style="width:100%;">
+              {% trans "View Full City Forecast" %} {% icon "arrow-right" 15 %}
+            </a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="hero-dots" aria-label="Banner slide controls">
+    {% for img in banner_images %}
+      <button type="button" class="hero-dot {% if forloop.first %}active{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{% trans "Global Cities Snapshot" %}</h2>
+        <p class="section-subtitle">{% trans "Live conditions across major world capitals and hubs." %}</p>
+      </div>
+      <a href="{% url 'weather:countries' %}" class="btn btn-outline">{% trans "Browse All Countries" %} {% icon "arrow-right" 15 %}</a>
+    </div>
+
+    {% if grid_error %}
+      <div class="alert-banner alert-warning">{% icon "alert-triangle" 18 %} <span>{{ grid_error }}</span></div>
+    {% endif %}
+
+    <div class="cities-grid">
+      {% for city in major_cities %}
+        <a href="{% url 'weather:city_detail' lat=city.lat|floatformat:4 lon=city.lon|floatformat:4 city_name=city.name %}?country={{ city.country }}&code={{ city.code }}" class="card card-hover city-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <strong style="font-size:1.05rem;">{{ city.name }}</strong>
+              <div style="font-size:0.84rem; color:var(--text-muted);">{{ city.country }}</div>
+            </div>
+            {% icon city.icon 24 %}
+          </div>
+          <div class="city-card-temp" style="margin-top:0.9rem;">
+            {% if city.temp is not None %}{{ city.temp }}°C{% else %}--{% endif %}
+          </div>
+          <div class="city-card-meta">
+            <span>{{ city.condition }}</span>
+            {% if city.wind is not None %}<span>{{ city.wind }} km/h</span>{% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if forecast %}
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{% trans "Daily Planner" %} &mdash; {{ forecast.city_name }}</h2>
+        <p class="section-subtitle">{% trans "Forecast charts, outdoor activity scores, outfit advice, and celestial timing." %}</p>
+      </div>
+    </div>
+    {% include "includes/weather_dashboard.html" %}
+  </div>
+</section>
+{% elif weather_error %}
+<section class="section">
+  <div class="container">
+    <div class="alert-banner alert-error">{% icon "alert-triangle" 20 %} <span>{{ weather_error }}</span></div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{% trans "Weather News" %}</h2>
+        <p class="section-subtitle">{% trans "Editorial updates managed directly from Django Admin." %}</p>
+      </div>
+    </div>
+    {% if news_articles %}
+      <div class="news-grid">
+        {% for article in news_articles %}
+          <article class="card card-hover news-card">
+            <img src="{{ article.display_image }}" alt="{{ article.title }}" loading="lazy">
+            <div class="news-card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
+                <span class="badge badge-ocean">{{ article.get_category_display }}</span>
+                <span style="font-size:0.8rem; color:var(--text-muted);">{{ article.published_at|date:"M d, Y" }}</span>
+              </div>
+              <h3 style="font-size:1.12rem;">{{ article.title }}</h3>
+              <p>{{ article.summary }}</p>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.83rem; color:var(--text-muted); margin-top:0.5rem;">
+                <span>{{ article.source_name }}</span>
+                {% if article.source_url %}
+                  <a href="{{ article.source_url }}" target="_blank" rel="noopener">{% trans "Read more" %} {% icon "external-link" 13 %}</a>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align:center; padding:2.5rem;">
+        <p class="section-subtitle">{% trans "No weather news stories have been published yet. Add articles anytime via Django Admin." %}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:1rem;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{% trans "Severe Weather & Global Alerts" %}</h2>
+        <p class="section-subtitle">{% trans "Hover over any bulletin card to read the full summary." %}</p>
+      </div>
+      <a href="{% url 'weather:disasters' %}" class="btn btn-coral">{% trans "All Natural Disasters" %} {% icon "arrow-right" 15 %}</a>
+    </div>
+    {% if disaster_warning %}
+      <div class="alert-banner alert-info">{% icon "alert-triangle" 18 %} <span>{{ disaster_warning }}</span></div>
+    {% endif %}
+    <div class="disaster-grid">
+      {% for item in severe_disasters %}
+        {% include "includes/disaster_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const hourlyData = {{ hourly_chart_json|safe }};
+  if (hourlyData && document.getElementById("hourlyForecastChart")) {
+    const ctx = document.getElementById("hourlyForecastChart");
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(27,42,94,0.08)";
+    const textColor = isDark ? "#9DB0C9" : "#5A677D";
+    new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: hourlyData.labels,
+        datasets: [
+          {
+            label: "Temperature (°C)",
+            data: hourlyData.temps,
+            borderColor: "#0E7FA8",
+            backgroundColor: "rgba(14, 127, 168, 0.14)",
+            fill: true,
+            tension: 0.35,
+            yAxisID: "y",
+            pointRadius: 2
+          },
+          {
+            label: "Rain Chance (%)",
+            data: hourlyData.precip,
+            borderColor: "#FF7A59",
+            backgroundColor: "rgba(255, 122, 89, 0.12)",
+            borderDash: [5, 4],
+            tension: 0.3,
+            yAxisID: "y1",
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { ticks: { color: textColor, maxTicksLimit: 8 }, grid: { display: false } },
+          y: { ticks: { color: textColor }, grid: { color: gridColor } },
+          y1: { position: "right", min: 0, max: 100, ticks: { color: "#FF7A59" }, grid: { display: false } }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

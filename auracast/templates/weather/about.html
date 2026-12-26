@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static i18n weather_icons %}
+
+{% block title %}{% trans "About" %} — AuraCast{% endblock %}
+
+{% block content %}
+<section class="basic-page-header">
+  <div class="container">
+    <span class="hero-eyebrow" style="margin-bottom:0.8rem;">{% icon "cloud-sun" 14 %} {% trans "About AuraCast" %}</span>
+    <h1>{% trans "Weather intelligence designed for real life." %}</h1>
+    <p>
+      {% trans "AuraCast brings live meteorology, daily outdoor planning, and global natural-disaster monitoring into a single calm, readable workspace." %}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="dashboard-2col" style="align-items:start;">
+      <div class="card" style="padding:2rem;">
+        <h2 style="margin-bottom:0.8rem;">{% trans "Our Mission" %}</h2>
+        <p>
+          {% trans "Most weather websites overwhelm readers with cluttered ads, jarring colors, and raw tables that don't answer the simple question: what should I plan and wear today?" %}
+        </p>
+        <p>
+          {% trans "AuraCast translates live Open-Meteo atmospheric data into practical activity scores (running, cycling, hiking, outdoor dining, photography, and stargazing), concise outfit advice, celestial timing, and clear severity advisories — all tuned for effortless reading in both light and dark modes." %}
+        </p>
+        <h3 style="margin-top:1.75rem; margin-bottom:0.65rem;">{% trans "Global Coverage & Languages" %}</h3>
+        <p style="margin-bottom:0;">
+          {% trans "Powered by GeoNames, GDELT, and GDACS, AuraCast lets you explore every country, read localized weather coverage, monitor natural disasters, and switch smoothly between English, Somali, Arabic (full right-to-left layout), Spanish, French, Chinese, and Hindi." %}
+        </p>
+      </div>
+
+      <div style="display:grid; gap:1.15rem;">
+        <div class="card">
+          <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+            <span class="badge badge-ocean" style="padding:0.55rem;">{% icon "activity" 18 %}</span>
+            <div>
+              <h3 style="font-size:1.08rem; margin-bottom:0.25rem;">{% trans "Smart Daily Scoring" %}</h3>
+              <p class="section-subtitle" style="margin:0;">{% trans "Six tailored outdoor activity scores updated dynamically from temperature, wind, UV, cloud cover, and precipitation." %}</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+            <span class="badge badge-coral" style="padding:0.55rem;">{% icon "shield" 18 %}</span>
+            <div>
+              <h3 style="font-size:1.08rem; margin-bottom:0.25rem;">{% trans "Resilient Architecture" %}</h3>
+              <p class="section-subtitle" style="margin:0;">{% trans "Custom exception handling, response caching, CSRF protection, isolated per-user watchlists, and graceful offline fallbacks." %}</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+            <span class="badge badge-green" style="padding:0.55rem;">{% icon "globe" 18 %}</span>
+            <div>
+              <h3 style="font-size:1.08rem; margin-bottom:0.25rem;">{% trans "Editorial Design System" %}</h3>
+              <p class="section-subtitle" style="margin:0;">{% trans "Crafted with IBM Plex Serif headings, Inter body typography, Urbanist wordmark, and a calm navy, ocean, and coral palette." %}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load i18n weather_icons %}
+
+{% block title %}{% trans "Sign up" %} — AuraCast{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div style="text-align:center; margin-bottom:1.6rem;">
+      <h1 style="font-size:1.85rem; margin-bottom:0.35rem;">{% trans "Create your account" %}</h1>
+      <p class="section-subtitle" style="margin:0;">{% trans "Save your favorite cities and keep your language and theme everywhere." %}</p>
+    </div>
+
+    {% if form_alert %}
+      <div class="alert-banner alert-error" role="alert">
+        {% icon "alert-triangle" 18 %} <span><strong>{% trans "Sign up alert:" %}</strong> {{ form_alert }}</span>
+      </div>
+    {% endif %}
+
+    <div id="clientFormAlert" class="alert-banner alert-error" role="alert" style="display:none;"></div>
+
+    <form id="signupForm" method="post" action="{% url 'weather:signup' %}" novalidate>
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label" for="id_username">{% trans "Username" %}</label>
+        <input type="text" name="username" id="id_username" maxlength="20" value="{{ form.username.value|default:'' }}" class="form-control {% if form.username.errors %}is-invalid{% endif %}" placeholder="e.g. alex_weather" autocomplete="username" required>
+        {% if form.username.errors %}
+          <div class="field-error">{{ form.username.errors.0 }}</div>
+        {% else %}
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">3–20 letters, numbers, or underscores.</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_email">{% trans "Email address" %}</label>
+        <input type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}" class="form-control {% if form.email.errors %}is-invalid{% endif %}" placeholder="you@example.com" autocomplete="email" required>
+        {% if form.email.errors %}
+          <div class="field-error">{{ form.email.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_password">{% trans "Password" %}</label>
+        <input type="password" name="password" id="id_password" class="form-control {% if form.password.errors %}is-invalid{% endif %}" placeholder="{% trans 'At least 8 characters with letter & number' %}" autocomplete="new-password" required>
+        {% if form.password.errors %}
+          <div class="field-error">{{ form.password.errors.0 }}</div>
+        {% endif %}
+        <div class="password-suggestion-box">
+          <span>{% icon "key" 14 %} <strong style="font-size:0.78rem;">{% trans "Suggested:" %}</strong> <code id="suggestedPasswordText">{{ suggested_password }}</code></span>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" id="useSuggestedPasswordBtn" class="btn btn-primary" style="padding:0.28rem 0.65rem; font-size:0.76rem;">{% trans "Use" %}</button>
+            <button type="button" id="refreshSuggestedPasswordBtn" class="btn btn-outline" style="padding:0.28rem 0.6rem; font-size:0.76rem;">{% trans "New" %}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_confirm_password">{% trans "Confirm password" %}</label>
+        <input type="password" name="confirm_password" id="id_confirm_password" class="form-control {% if form.confirm_password.errors %}is-invalid{% endif %}" placeholder="{% trans 'Re-enter your password' %}" autocomplete="new-password" required>
+        {% if form.confirm_password.errors %}
+          <div class="field-error">{{ form.confirm_password.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-coral" style="width:100%; padding:0.78rem; margin-top:0.35rem;">{% trans "Create Account" %}</button>
+    </form>
+
+    <div class="divider-or">{% trans "or continue with" %}</div>
+
+    <a href="{% if google_oauth_configured %}/accounts/google/login/{% else %}{% url 'weather:google_login_notice' %}{% endif %}" class="btn btn-google" style="width:100%; padding:0.74rem; border:1px solid var(--border);">
+      <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      {% trans "Continue with Google" %}
+    </a>
+
+    <p style="text-align:center; font-size:0.89rem; color:var(--text-muted); margin:1.35rem 0 0;">
+      {% trans "Already have an account?" %} <a href="{% url 'weather:login' %}" style="font-weight:600;">{% trans "Log in" %}</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

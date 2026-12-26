@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "Home"
+msgstr "الرئيسية"
+
+msgid "Countries"
+msgstr "الدول"
+
+msgid "Disasters"
+msgstr "الكوارث"
+
+msgid "Watchlist"
+msgstr "قائمة المتابعة"
+
+msgid "About"
+msgstr "حول"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Sign up"
+msgstr "إنشاء حساب"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "WEATHER"
+msgstr "الطقس"
+
+msgid "Enter a city"
+msgstr "أدخل اسم المدينة"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Dark"
+msgstr "داكن"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Save Preferences"
+msgstr "حفظ الإعدادات"
+
+msgid "Continue with Google"
+msgstr "المتابعة باستخدام Google"
+
+msgid "Natural Disaster News"
+msgstr "أخبار الكوارث الطبيعية"
+
+msgid "Weather News"
+msgstr "أخبار الطقس"

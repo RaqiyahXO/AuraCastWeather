@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "Countries"
+msgstr "Pays"
+
+msgid "Disasters"
+msgstr "Catastrophes"
+
+msgid "Watchlist"
+msgstr "Favoris"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Log in"
+msgstr "Connexion"
+
+msgid "Sign up"
+msgstr "Inscription"
+
+msgid "Log out"
+msgstr "Déconnexion"
+
+msgid "WEATHER"
+msgstr "MÉTÉO"
+
+msgid "Enter a city"
+msgstr "Entrez une ville"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Save Preferences"
+msgstr "Enregistrer"
+
+msgid "Continue with Google"
+msgstr "Continuer avec Google"
+
+msgid "Natural Disaster News"
+msgstr "Actualités des catastrophes naturelles"
+
+msgid "Weather News"
+msgstr "Actualités météo"

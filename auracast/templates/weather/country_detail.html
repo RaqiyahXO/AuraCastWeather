@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static i18n weather_icons %}
+
+{% block title %}{{ country.name }} — AuraCast{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-compact">
+  <div class="hero-slides" aria-hidden="true">
+    {% for img in banner_images %}
+      <div class="hero-slide {% if forloop.first %}active{% endif %}" style="background-image:url('{{ img }}');"></div>
+    {% endfor %}
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+    <span class="hero-eyebrow">{% icon "map-pin" 14 %} {{ country.iso }} &middot; {{ country.capital|default:"Capital" }}</span>
+    <h1 class="hero-title">{{ country.name }}</h1>
+    <p class="hero-subtitle">
+      {% trans "Explore cities with live Open-Meteo coordinates, regional weather headlines, and natural disaster monitoring." %}
+    </p>
+    <form method="get" action="{% url 'weather:country_detail' iso_code=country.iso %}" class="hero-search-form" role="search">
+      <span class="hero-search-icon">{% icon "search" 20 %}</span>
+      <input type="text" name="q" value="{{ city_query }}" class="hero-search-input" placeholder="{% trans 'Search cities in' %} {{ country.name }}...">
+      <button type="submit" class="hero-search-btn">{% trans "Search Cities" %}</button>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{% trans "Cities in" %} {{ country.name }}</h2>
+        <p class="section-subtitle">{% trans "Click any city to load live forecasts, activity scores, and graphs." %}</p>
+      </div>
+      <a href="{% url 'weather:countries' %}" class="btn btn-outline">{% trans "All Countries" %}</a>
+    </div>
+
+    {% if cities %}
+      <div class="directory-grid">
+        {% for city in cities %}
+          <a href="{% url 'weather:city_detail' lat=city.latitude|floatformat:4 lon=city.longitude|floatformat:4 city_name=city.name %}?country={{ country.name }}&code={{ country.iso }}" class="directory-tile">
+            <div>
+              <strong style="display:block;">{{ city.name }}</strong>
+              <span style="font-size:0.79rem; color:var(--text-muted);">{{ city.latitude|floatformat:2 }}°, {{ city.longitude|floatformat:2 }}°</span>
+            </div>
+            {% icon "arrow-right" 15 %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align:center; padding:2rem;">
+        <p class="section-subtitle">{% trans "No cities found matching that filter." %}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{{ country.name }} — {% trans "Weather News" %}</h2>
+        <p class="section-subtitle">{% trans "Live regional coverage sourced from GDELT." %}</p>
+      </div>
+    </div>
+    {% if news_warning %}
+      <div class="alert-banner alert-info">{% icon "newspaper" 18 %} <span>{{ news_warning }}</span></div>
+    {% endif %}
+    {% if weather_news %}
+      <div class="news-grid">
+        {% for art in weather_news %}
+          <article class="card card-hover news-card">
+            <img src="{{ art.image }}" alt="{{ art.title }}" loading="lazy" onerror="this.onerror=null;this.src='/static/images/banners/banner_2_mountains.jpg';">
+            <div class="news-card-body">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">
+                <span>{{ art.source }}</span>
+                <span>{{ art.date }}</span>
+              </div>
+              <h3 style="font-size:1.05rem;">{{ art.title }}</h3>
+              <a href="{{ art.url }}" target="_blank" rel="noopener" style="margin-top:auto; font-weight:600; font-size:0.88rem;">
+                {% trans "Open Article" %} {% icon "external-link" 13 %}
+              </a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0.5rem;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">{{ country.name }} — {% trans "Natural Disaster Alerts" %}</h2>
+        <p class="section-subtitle">{% trans "Filtered bulletins from GDACS." %}</p>
+      </div>
+      <a href="{% url 'weather:disasters' %}" class="btn btn-outline">{% trans "View All Disasters" %}</a>
+    </div>
+    {% if disaster_warning %}
+      <div class="alert-banner alert-info">{% icon "alert-triangle" 18 %} <span>{{ disaster_warning }}</span></div>
+    {% endif %}
+    {% if disaster_news %}
+      <div class="disaster-grid">
+        {% for item in disaster_news %}
+          {% include "includes/disaster_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="padding:1.75rem;">
+        <p class="section-subtitle" style="margin:0;">{% trans "No active GDACS disaster bulletins are currently listed for" %} {{ country.name }}.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

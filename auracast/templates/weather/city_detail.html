@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static i18n weather_icons %}
+
+{% block title %}{{ city_name }} Weather — AuraCast{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="hero-banner hero-compact">
+  <div class="hero-slides" aria-hidden="true">
+    {% for img in banner_images %}
+      <div class="hero-slide {% if forloop.first %}active{% endif %}" style="background-image:url('{{ img }}');"></div>
+    {% endfor %}
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">{% icon "map-pin" 14 %} {{ country_name|default:"Live City Forecast" }}</span>
+        <h1 class="hero-title">{{ city_name }}</h1>
+        <p class="hero-subtitle">
+          {% trans "Real-time atmospheric telemetry, hourly trend graphs, activity suitability, and tailored outfit advice." %}
+        </p>
+
+        <form method="get" action="{% url 'weather:search_city' %}" class="hero-search-form" role="search" style="margin-bottom:1.25rem;">
+          <span class="hero-search-icon">{% icon "search" 20 %}</span>
+          <input type="text" name="q" class="hero-search-input" placeholder="{% trans 'Search another city...' %}" required>
+          <button type="submit" class="hero-search-btn">{% trans "Search" %}</button>
+        </form>
+
+        <div class="hero-cta-row" style="margin-top:0.5rem;">
+          {% if user.is_authenticated %}
+            {% if in_watchlist %}
+              <span class="btn btn-ghost-light" style="cursor:default;">{% icon "check" 16 %} {% trans "Saved in Watchlist" %}</span>
+            {% else %}
+              <form method="post" action="{% url 'weather:watchlist_add' %}" style="margin:0;">
+                {% csrf_token %}
+                <input type="hidden" name="city_name" value="{{ city_name }}">
+                <input type="hidden" name="country_name" value="{{ country_name }}">
+                <input type="hidden" name="country_code" value="{{ country_code }}">
+                <input type="hidden" name="latitude" value="{{ lat }}">
+                <input type="hidden" name="longitude" value="{{ lon }}">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="btn btn-coral">{% icon "bookmark" 16 %} {% trans "Add to Watchlist" %}</button>
+              </form>
+            {% endif %}
+          {% else %}
+            <a href="{% url 'weather:login' %}?next={{ request.get_full_path|urlencode }}" class="btn btn-coral">
+              {% icon "bookmark" 16 %} {% trans "Log in to Save City" %}
+            </a>
+          {% endif %}
+          <a href="{% url 'weather:countries' %}" class="btn btn-ghost-light">{% icon "globe" 16 %} {% trans "Browse Countries" %}</a>
+        </div>
+      </div>
+
+      {% if forecast %}
+        <div class="hero-weather-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.9rem;">
+            <div>
+              <div style="font-size:0.85rem; opacity:0.8;">{{ lat|floatformat:2 }}°, {{ lon|floatformat:2 }}°</div>
+              <div style="font-size:1.1rem; font-weight:600;">{{ forecast.condition }}</div>
+            </div>
+            {% icon forecast.icon 42 %}
+          </div>
+          <div class="hero-temp">{{ forecast.temp_int }}°C</div>
+          <div style="font-size:0.9rem; opacity:0.84; margin-top:0.3rem;">
+            {% trans "Feels like" %} {{ forecast.feels_like }}°C &middot; {% trans "Max UV" %} {{ forecast.uv_max }}
+          </div>
+          <div class="hero-stats-row">
+            <div><div style="opacity:0.72;">{% trans "Humidity" %}</div><strong>{{ forecast.humidity }}%</strong></div>
+            <div><div style="opacity:0.72;">{% trans "Wind" %}</div><strong>{{ forecast.wind_speed }} km/h</strong></div>
+            <div><div style="opacity:0.72;">{% trans "Pressure" %}</div><strong>{{ forecast.pressure }} hPa</strong></div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if weather_error %}
+      <div class="alert-banner alert-error">
+        {% icon "alert-triangle" 20 %}
+        <div><strong>{% trans "Weather Unavailable" %}</strong> — {{ weather_error }}</div>
+      </div>
+    {% endif %}
+    {% include "includes/weather_dashboard.html" %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const hourlyData = {{ hourly_chart_json|safe }};
+  if (hourlyData && document.getElementById("hourlyForecastChart")) {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(27,42,94,0.08)";
+    const textColor = isDark ? "#9DB0C9" : "#5A677D";
+    new Chart(document.getElementById("hourlyForecastChart"), {
+      type: "line",
+      data: {
+        labels: hourlyData.labels,
+        datasets: [
+          {
+            label: "Temperature (°C)",
+            data: hourlyData.temps,
+            borderColor: "#0E7FA8",
+            backgroundColor: "rgba(14, 127, 168, 0.14)",
+            fill: true,
+            tension: 0.35,
+            yAxisID: "y",
+            pointRadius: 2
+          },
+          {
+            label: "Rain Chance (%)",
+            data: hourlyData.precip,
+            borderColor: "#FF7A59",
+            borderDash: [5, 4],
+            tension: 0.3,
+            yAxisID: "y1",
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { labels: { color: textColor } } },
+        scales: {
+          x: { ticks: { color: textColor, maxTicksLimit: 8 }, grid: { display: false } },
+          y: { ticks: { color: textColor }, grid: { color: gridColor } },
+          y1: { position: "right", min: 0, max: 100, ticks: { color: "#FF7A59" }, grid: { display: false } }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

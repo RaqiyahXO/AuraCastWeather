@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n weather_icons %}
+
+{% block title %}{% trans "My Watchlist" %} — AuraCast{% endblock %}
+
+{% block content %}
+<section class="basic-page-header">
+  <div class="container">
+    <span class="hero-eyebrow" style="margin-bottom:0.8rem;">{% icon "bookmark" 14 %} {% trans "Private Watchlist" %}</span>
+    <h1>{% trans "Your Saved Cities" %}</h1>
+    <p>{% trans "Only you can view or manage this watchlist. Live temperatures refresh automatically." %}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if entries %}
+      <div class="cities-grid">
+        {% for entry in entries %}
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+                <div>
+                  <h3 style="margin:0;">{{ entry.item.city_name }}</h3>
+                  <span style="font-size:0.84rem; color:var(--text-muted);">{{ entry.item.country_name|default:entry.item.country_code }}</span>
+                </div>
+                {% if entry.forecast %}{% icon entry.forecast.icon 24 %}{% endif %}
+              </div>
+              {% if entry.forecast %}
+                <div class="city-card-temp">{{ entry.forecast.temp_int }}°C</div>
+                <div style="font-size:0.88rem; color:var(--text-muted); margin-top:0.2rem;">{{ entry.forecast.condition }} &middot; {{ entry.forecast.wind_speed }} km/h</div>
+              {% elif entry.error %}
+                <div style="font-size:0.84rem; color:var(--warn);">{{ entry.error }}</div>
+              {% endif %}
+            </div>
+            <div style="display:flex; gap:0.5rem; margin-top:1.15rem; padding-top:0.85rem; border-top:1px solid var(--border);">
+              <a href="{% url 'weather:city_detail' lat=entry.item.latitude|floatformat:4 lon=entry.item.longitude|floatformat:4 city_name=entry.item.city_name %}?country={{ entry.item.country_name }}&code={{ entry.item.country_code }}" class="btn btn-primary" style="flex:1; padding:0.45rem 0.8rem; font-size:0.84rem;">
+                {% trans "Forecast" %}
+              </a>
+              <form method="post" action="{% url 'weather:watchlist_remove' item_id=entry.item.id %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline" style="padding:0.45rem 0.8rem; font-size:0.84rem;" aria-label="{% trans 'Remove city' %}">
+                  {% icon "x" 15 %}
+                </button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align:center; padding:3rem;">
+        <h3>{% trans "Your watchlist is empty" %}</h3>
+        <p class="section-subtitle">{% trans "Search for any city or browse by country to start tracking live weather." %}</p>
+        <div style="display:flex; justify-content:center; gap:0.75rem; margin-top:1.25rem;">
+          <a href="{% url 'weather:home' %}" class="btn btn-primary">{% trans "Search Cities" %}</a>
+          <a href="{% url 'weather:countries' %}" class="btn btn-outline">{% trans "Browse Countries" %}</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

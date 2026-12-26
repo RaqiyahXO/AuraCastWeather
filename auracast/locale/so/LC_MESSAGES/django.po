@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: so\n"
+
+msgid "Home"
+msgstr "Bogga Hore"
+
+msgid "Countries"
+msgstr "Dalalka"
+
+msgid "Disasters"
+msgstr "Masiibooyinka"
+
+msgid "Watchlist"
+msgstr "Liiska Dabagalka"
+
+msgid "About"
+msgstr "Ku Saabsan"
+
+msgid "Log in"
+msgstr "Gal"
+
+msgid "Sign up"
+msgstr "Isdiiwaangeli"
+
+msgid "Log out"
+msgstr "Ka Bax"
+
+msgid "WEATHER"
+msgstr "CIMILADA"
+
+msgid "Enter a city"
+msgstr "Geli magaalada"
+
+msgid "Search"
+msgstr "Raadi"
+
+msgid "Appearance"
+msgstr "Muuqaalka"
+
+msgid "Light"
+msgstr "Iftiin"
+
+msgid "Dark"
+msgstr "Madow"
+
+msgid "Language"
+msgstr "Luqadda"
+
+msgid "Save Preferences"
+msgstr "Keydi Dookhyada"
+
+msgid "Continue with Google"
+msgstr "Ku sii wad Google"
+
+msgid "Natural Disaster News"
+msgstr "Wararka Masiibooyinka Dabiiciga ah"
+
+msgid "Weather News"
+msgstr "Wararka Cimilada"

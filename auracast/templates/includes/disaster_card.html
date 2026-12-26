@@ -1,0 +1,33 @@
+{% load weather_icons %}
+<article class="disaster-card" tabindex="0">
+  <div class="disaster-media">
+    <img src="{{ item.image }}" alt="{{ item.title }}" loading="lazy" onerror="this.onerror=null;this.src='{{ item.fallback_image }}';">
+    <div class="disaster-badges">
+      <span class="badge" style="background: rgba(17,28,66,0.82); color:#fff;">{{ item.event_type }}</span>
+      {% if item.alert_level|lower == 'red' %}
+        <span class="badge" style="background: var(--coral); color:#fff;">Red</span>
+      {% elif item.alert_level|lower == 'orange' %}
+        <span class="badge" style="background: #E69524; color:#fff;">Orange</span>
+      {% else %}
+        <span class="badge" style="background: #16805C; color:#fff;">{{ item.alert_level|default:'Green' }}</span>
+      {% endif %}
+    </div>
+    <div class="disaster-hover-overlay">
+      <p>{{ item.description }}</p>
+      <a href="{{ item.link }}" target="_blank" rel="noopener" class="btn btn-coral" style="align-self:flex-start; padding:0.45rem 0.95rem; font-size:0.84rem;">
+        Read report {% icon "external-link" 14 %}
+      </a>
+    </div>
+  </div>
+  <div class="disaster-body">
+    <h3>{{ item.title }}</h3>
+    <div class="disaster-meta">
+      <span>{% icon "map-pin" 14 %} {{ item.country }}</span>
+      <span>{{ item.date }}</span>
+    </div>
+    <div class="disaster-meta" style="margin-top:0.55rem; padding-top:0.55rem; border-top:1px solid var(--border);">
+      <span>Source: <strong>{{ item.source }}</strong></span>
+      <a href="{{ item.link }}" target="_blank" rel="noopener">Open bulletin {% icon "arrow-right" 13 %}</a>
+    </div>
+  </div>
+</article>

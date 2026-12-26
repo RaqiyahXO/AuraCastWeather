@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+
+msgid "Home"
+msgstr "首页"
+
+msgid "Countries"
+msgstr "国家"
+
+msgid "Disasters"
+msgstr "自然灾害"
+
+msgid "Watchlist"
+msgstr "关注列表"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Sign up"
+msgstr "注册"
+
+msgid "Log out"
+msgstr "退出"
+
+msgid "WEATHER"
+msgstr "天气"
+
+msgid "Enter a city"
+msgstr "输入城市名称"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Save Preferences"
+msgstr "保存设置"
+
+msgid "Continue with Google"
+msgstr "使用 Google 继续"
+
+msgid "Natural Disaster News"
+msgstr "自然灾害新闻"
+
+msgid "Weather News"
+msgstr "天气新闻"

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n weather_icons %}
+
+{% block title %}{% trans "Log in" %} — AuraCast{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div style="text-align:center; margin-bottom:1.6rem;">
+      <h1 style="font-size:1.85rem; margin-bottom:0.35rem;">{% trans "Welcome back" %}</h1>
+      <p class="section-subtitle" style="margin:0;">{% trans "Sign in to access your private watchlist and preferences." %}</p>
+    </div>
+
+    {% if form_alert %}
+      <div class="alert-banner alert-error" role="alert">
+        {% icon "alert-triangle" 18 %} <span><strong>{{ form_alert }}</strong></span>
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'weather:login' %}" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.GET.next|default:'' }}">
+
+      <div class="form-group">
+        <label class="form-label" for="id_login_username">{% trans "Username or email" %}</label>
+        <input type="text" name="username" id="id_login_username" value="{{ form.username.value|default:'' }}" class="form-control {% if form.username.errors or form.non_field_errors %}is-invalid{% endif %}" placeholder="{% trans 'Enter your username' %}" autocomplete="username" required>
+        {% if form.username.errors %}
+          <div class="field-error">{{ form.username.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_login_password">{% trans "Password" %}</label>
+        <input type="password" name="password" id="id_login_password" class="form-control {% if form.password.errors or form.non_field_errors %}is-invalid{% endif %}" placeholder="{% trans 'Enter your password' %}" autocomplete="current-password" required>
+        {% if form.password.errors %}
+          <div class="field-error">{{ form.password.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:0.78rem; margin-top:0.35rem;">{% trans "Log in" %}</button>
+    </form>
+
+    <div class="divider-or">{% trans "or continue with" %}</div>
+
+    <a href="{% if google_oauth_configured %}/accounts/google/login/{% else %}{% url 'weather:google_login_notice' %}{% endif %}" class="btn btn-google" style="width:100%; padding:0.74rem; border:1px solid var(--border);">
+      <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      {% trans "Continue with Google" %}
+    </a>
+
+    <p style="text-align:center; font-size:0.89rem; color:var(--text-muted); margin:1.35rem 0 0;">
+      {% trans "New to AuraCast?" %} <a href="{% url 'weather:signup' %}" style="font-weight:600;">{% trans "Create an account" %}</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
