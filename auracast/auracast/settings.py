@@ -3,8 +3,6 @@ import importlib.util
 import os
 from pathlib import Path
 
-from django.utils.translation import gettext_lazy as _
-
 try:
     from dotenv import load_dotenv
     load_dotenv(Path(__file__).resolve().parent.parent / ".env")
@@ -98,13 +96,13 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = "en"
 
 LANGUAGES = [
-    ("en", _("English")),
-    ("so", _("Somali")),
-    ("ar", _("Arabic")),
-    ("es", _("Spanish")),
-    ("fr", _("French")),
-    ("zh-hans", _("Chinese")),
-    ("hi", _("Hindi")),
+    ("en", "English"),
+    ("so", "Somali"),
+    ("ar", "Arabic"),
+    ("es", "Spanish"),
+    ("fr", "French"),
+    ("zh-hans", "Chinese"),
+    ("hi", "Hindi"),
 ]
 
 RTL_LANGUAGES = {"ar"}
