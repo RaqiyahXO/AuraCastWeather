@@ -20,11 +20,7 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("true", "1", "yes")
 
-ALLOWED_HOSTS = [
-    h.strip()
-    for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
-    if h.strip()
-]
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.trycloudflare.com', '.vercel.app']
 
 # Detect optional django-allauth for Google OAuth
 HAS_ALLAUTH = importlib.util.find_spec("allauth") is not None
