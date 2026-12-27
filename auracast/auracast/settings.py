@@ -16,7 +16,10 @@ SECRET_KEY = os.environ.get(
     "django-insecure-auracast-dev-key-change-in-production-9f8e7d6c5b4a",
 )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in ("true", "1", "yes")
+ON_VERCEL = os.environ.get("VERCEL") == "1"
+DEBUG = os.environ.get(
+    "DJANGO_DEBUG", "False" if ON_VERCEL else "True"
+).lower() in ("true", "1", "yes")
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.trycloudflare.com', '.vercel.app']
 
@@ -80,11 +83,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "auracast.wsgi.application"
 
-# SQLite database (preserved as requested)
+# Vercel's application directory is read-only. Its temporary filesystem allows
+# the app to start, but is not persistent across serverless cold starts.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": Path("/tmp/auracast.sqlite3") if ON_VERCEL else BASE_DIR / "db.sqlite3",
     }
 }
 
