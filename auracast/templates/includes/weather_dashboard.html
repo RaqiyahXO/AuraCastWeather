@@ -52,7 +52,7 @@
       <h3 style="margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">{% icon "activity" 18 %} Activity Scores</h3>
       {% for act in forecast.activity_scores %}
         <div class="score-row">
-          <div style="width:128px; display:flex; align-items:center; gap:0.45rem; font-size:0.9rem; font-weight:500;">
+          <div class="score-label" style="display:flex; align-items:center; gap:0.45rem; font-size:0.9rem; font-weight:500;">
             {% icon act.icon 15 %} {{ act.name }}
           </div>
           <div class="score-track">

@@ -25,25 +25,36 @@
         <li><a href="{% url 'weather:disasters' %}" class="{% if request.resolver_match.url_name == 'disasters' %}active{% endif %}">{% trans "Disasters" %}</a></li>
         <li><a href="{% url 'weather:watchlist' %}" class="{% if request.resolver_match.url_name == 'watchlist' %}active{% endif %}">{% trans "Watchlist" %}</a></li>
         <li><a href="{% url 'weather:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">{% trans "About" %}</a></li>
+        <li class="mobile-nav-actions">
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'weather:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-ghost-light">{% trans "Log out" %}</button>
+            </form>
+          {% else %}
+            <a href="{% url 'weather:login' %}" class="btn btn-ghost-light">{% trans "Log in" %}</a>
+            <a href="{% url 'weather:signup' %}" class="btn btn-coral">{% trans "Sign up" %}</a>
+          {% endif %}
+        </li>
       </ul>
 
       <div class="header-actions">
         {% if user.is_authenticated %}
-          <span class="badge" style="background: rgba(255,255,255,0.16); color: #fff; padding: 0.42rem 0.85rem; text-transform:none; letter-spacing:0;">{{ user.username }}</span>
-          <form method="post" action="{% url 'weather:logout' %}" style="margin:0;">
+          <span class="badge header-user-badge" style="background: rgba(255,255,255,0.16); color: #fff; padding: 0.42rem 0.85rem; text-transform:none; letter-spacing:0;">{{ user.username }}</span>
+          <form method="post" action="{% url 'weather:logout' %}" class="header-account-action" style="margin:0;">
             {% csrf_token %}
             <button type="submit" class="btn btn-ghost-light" style="padding:0.46rem 0.95rem; font-size:0.86rem;">{% trans "Log out" %}</button>
           </form>
         {% else %}
-          <a href="{% url 'weather:login' %}" class="btn btn-ghost-light" style="padding:0.46rem 0.95rem; font-size:0.86rem;">{% trans "Log in" %}</a>
-          <a href="{% url 'weather:signup' %}" class="btn btn-coral" style="padding:0.46rem 1rem; font-size:0.86rem;">{% trans "Sign up" %}</a>
+          <a href="{% url 'weather:login' %}" class="btn btn-ghost-light header-account-action" style="padding:0.46rem 0.95rem; font-size:0.86rem;">{% trans "Log in" %}</a>
+          <a href="{% url 'weather:signup' %}" class="btn btn-coral header-account-action" style="padding:0.46rem 1rem; font-size:0.86rem;">{% trans "Sign up" %}</a>
         {% endif %}
 
         <button id="settingsToggleBtn" type="button" class="icon-btn" aria-label="{% trans 'Open settings' %}" aria-expanded="false">
           {% icon "settings" 18 %}
         </button>
 
-        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="{% trans 'Toggle navigation' %}">
+        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="{% trans 'Toggle navigation' %}" aria-expanded="false" aria-controls="navLinks">
           {% icon "menu" 20 %}
         </button>
 

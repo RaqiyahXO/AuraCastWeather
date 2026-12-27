@@ -94,7 +94,7 @@ img { max-width: 100%; display: block; }
 .ac-icon { display: inline-block; vertical-align: middle; flex-shrink: 0; }
 
 .container {
-  width: min(1240px, calc(100% - 2.5rem));
+  width: min(1240px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
@@ -193,6 +193,8 @@ img { max-width: 100%; display: block; }
   gap: 0.65rem;
   position: relative;
 }
+
+.mobile-nav-actions { display: none; }
 
 .btn {
   display: inline-flex;
@@ -481,6 +483,7 @@ html[data-theme="dark"] .hero-overlay {
 
 .hero-search-input {
   flex: 1;
+  min-width: 0;
   border: 0;
   outline: none;
   background: transparent;
@@ -537,6 +540,9 @@ html[data-theme="dark"] .hero-overlay {
   gap: 2.5rem;
   align-items: center;
 }
+.hero-grid > *, .dashboard-2col > *, .dashboard-3col > *,
+.footer-grid > *, .cities-grid > *, .directory-grid > *,
+.news-grid > *, .disaster-grid > * { min-width: 0; }
 
 .hero-weather-card {
   background: rgba(255, 255, 255, 0.12);
@@ -675,6 +681,7 @@ html[data-theme="dark"] .hero-overlay {
   margin-bottom: 0.95rem;
 }
 .score-row:last-child { margin-bottom: 0; }
+.score-label { width: 128px; flex: 0 1 128px; }
 .score-track {
   flex: 1;
   height: 8px;
@@ -714,7 +721,7 @@ html[data-theme="dark"] .hero-overlay {
 /* ---------- Disaster Hover-Reveal Photo Cards ---------- */
 .disaster-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
   gap: 1.45rem;
 }
 
@@ -807,7 +814,7 @@ html[data-theme="dark"] .hero-overlay {
 /* News Cards */
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.35rem;
 }
 .news-card {
@@ -1028,7 +1035,7 @@ html[data-theme="dark"] .hero-overlay {
 .daily-list { display: grid; gap: 0.65rem; }
 .daily-row {
   display: grid;
-  grid-template-columns: 95px 1fr 70px 95px;
+  grid-template-columns: minmax(72px, 0.9fr) minmax(0, 1.8fr) minmax(48px, 0.6fr) minmax(76px, 1fr);
   align-items: center;
   gap: 0.75rem;
   padding: 0.65rem 0.9rem;
@@ -1036,6 +1043,8 @@ html[data-theme="dark"] .hero-overlay {
   background: var(--surface-alt);
   font-size: 0.9rem;
 }
+.daily-row > * { min-width: 0; }
+.daily-row > span:nth-child(2) { overflow-wrap: anywhere; }
 
 /* RTL Tweaks */
 html[dir="rtl"] .hero-search-icon { padding-inline-start: 0.4rem; padding-inline-end: 1.1rem; }
@@ -1046,8 +1055,13 @@ html[dir="rtl"] .disaster-badges { inset-inline-start: 0.9rem; inset-inline-end:
   .hero-grid, .dashboard-2col { grid-template-columns: 1fr; }
   .dashboard-3col { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { gap: 0.9rem; }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
+  .site-header { padding: 0.65rem 0; }
+  .header-inner { gap: 0.75rem; }
+  .header-account-action { display: none; }
+  .header-actions { gap: 0.45rem; }
   .nav-links {
     display: none;
     position: absolute;
@@ -1059,11 +1073,63 @@ html[dir="rtl"] .disaster-badges { inset-inline-start: 0.9rem; inset-inline-end:
     padding: 1.25rem 1.5rem;
     gap: 1rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    max-height: calc(100vh - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .nav-links.open { display: flex; }
   .mobile-menu-btn { display: grid; }
+  .header-user-badge { display: none; }
+  .nav-links > li:not(.mobile-nav-actions) a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mobile-nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    width: 100%;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mobile-nav-actions form { margin: 0; }
+  .mobile-nav-actions .btn { min-height: 42px; }
   .dashboard-3col, .footer-grid { grid-template-columns: 1fr; }
-  .hero-banner { min-height: 76vh; padding: 6.5rem 0 3.5rem; }
-  .daily-row { grid-template-columns: 72px 1fr 62px 72px; font-size: 0.84rem; }
+  .hero-banner { min-height: 76vh; min-height: 76svh; padding: 6.25rem 0 3rem; }
+  .hero-banner.hero-compact { min-height: 0; padding: 6.25rem 0 2.5rem; }
+  .hero-grid { gap: 1.5rem; }
+  .hero-weather-card { padding: 1.25rem; }
+  .section { padding: 2.75rem 0; }
+  .section-header { align-items: flex-start; }
+  .section-header > * { min-width: 0; }
+  .section-header form { max-width: 100%; flex-wrap: wrap; }
+  .settings-panel { width: min(280px, calc(100vw - 2rem)); }
+  .toast-container { inset-inline: 0.75rem; width: auto; }
+  .daily-row { grid-template-columns: minmax(58px, 0.8fr) minmax(0, 1.5fr) minmax(38px, 0.55fr) minmax(64px, 0.9fr); gap: 0.4rem; padding: 0.6rem; font-size: 0.78rem; }
+  .score-label { flex-basis: 112px; }
   .hero-dots { display: none; }
+}
+@media (max-width: 480px) {
+  .container { width: calc(100% - 1.5rem); }
+  .brand-logo { gap: 0.4rem; font-size: 1.2rem; }
+  .brand-mark { width: 32px; height: 32px; }
+  .icon-btn, .mobile-menu-btn { width: 38px; height: 38px; }
+  .hero-banner { min-height: 70vh; min-height: 70svh; padding: 5.75rem 0 2.75rem; }
+  .hero-banner.hero-compact { padding: 5.75rem 0 2.25rem; }
+  .hero-title { font-size: clamp(2rem, 10vw, 3rem); overflow-wrap: anywhere; }
+  .hero-eyebrow { max-width: 100%; font-size: 0.7rem; letter-spacing: 0.09em; }
+  .hero-search-form { display: grid; grid-template-columns: auto minmax(0, 1fr); border-radius: 1rem; padding: 0.4rem 0.55rem; }
+  .hero-search-icon { padding-inline-start: 0.45rem; }
+  .hero-search-input { padding: 0.7rem 0.55rem; font-size: 0.95rem; }
+  .hero-search-btn { grid-column: 1 / -1; width: 100%; padding: 0.7rem 1rem; }
+  .hero-weather-card { padding: 1rem; border-radius: var(--radius-md); }
+  .hero-stats-row { gap: 0.45rem; font-size: 0.74rem; }
+  .hero-cta-row .btn { flex: 1 1 100%; }
+  .auth-wrapper { padding: 1.5rem 0.75rem; }
+  .auth-card { padding: 1.15rem; }
+  .daily-row { grid-template-columns: minmax(48px, 0.75fr) minmax(0, 1.45fr) minmax(32px, 0.5fr) minmax(60px, 0.9fr); gap: 0.3rem; padding: 0.55rem 0.45rem; font-size: 0.72rem; }
+  .daily-row .ac-icon { width: 13px; height: 13px; }
+  .score-label { flex-basis: 96px; font-size: 0.78rem !important; }
+  .section-title { overflow-wrap: anywhere; }
+  .directory-tile { padding: 0.8rem; }
+  .site-footer { padding: 3rem 0 1.75rem; }
+  .footer-bottom { align-items: flex-start; }
+  .password-suggestion-box { align-items: flex-start; flex-direction: column; }
 }

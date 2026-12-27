@@ -25,9 +25,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileBtn = document.getElementById("mobileMenuBtn");
   const navLinks = document.getElementById("navLinks");
   if (mobileBtn && navLinks) {
+    const setMenuOpen = (isOpen) => {
+      navLinks.classList.toggle("open", isOpen);
+      mobileBtn.setAttribute("aria-expanded", String(isOpen));
+    };
     mobileBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
+      setMenuOpen(!navLinks.classList.contains("open"));
     });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    });
+    const desktopQuery = window.matchMedia("(min-width: 901px)");
+    const closeOnDesktop = (event) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    if (desktopQuery.addEventListener) {
+      desktopQuery.addEventListener("change", closeOnDesktop);
+    } else {
+      desktopQuery.addListener(closeOnDesktop);
+    }
   }
 
   // 3. Settings panel dropdown
